@@ -26,12 +26,22 @@ document.addEventListener('turbo:load', () => {
 
   async function fetchMovies(query) {
     const res = await fetch(`/api/tmdb/search?q=${encodeURIComponent(query)}`);
+
+    if (!res.ok) {
+      throw new Error(`Erreur HTTP ${res.status}`);
+    }
+
     const data = await res.json();
     displaySuggestions(data.results);
   }
 
     async function fetchAndReturnGenreList() {
-    const res = await fetch(`/api/tmdb/searchmoviegenre`);
+    const res = await fetch(`/api/tmdb/searchmoviegenres`);
+
+    if (!res.ok) {
+      throw new Error(`Erreur HTTP ${res.status}`);
+    }
+
     const data = await res.json();
     return data.genres;
   }
@@ -61,15 +71,20 @@ document.addEventListener('turbo:load', () => {
     movie_year.value = dataset.release_date;
     movie_picture.value = `https://image.tmdb.org/t/p/w500${dataset.poster_path}`;
     movie_picture_display.src = `https://image.tmdb.org/t/p/w500${dataset.poster_path}`;
-    const movie_genre_json = await fetchAndReturnGenreList();
-    genreId= dataset.genre;
-    queriedGenre = movie_genre_json.find(genre => genre.id === parseInt(genreId));  
+    const res = await fetchAndReturnGenreList();
 
-  if (queriedGenre) {
-    movie_genre.value = queriedGenre.name;    
-  }
-  else {
-    movie_genre.value = "Inconnu";
-  }
+    if (!res.ok) {
+      throw new Error(`Erreur HTTP ${res.status}`);
+    }
+
+    genreId= dataset.genre;
+    queriedGenre = res.find(genre => genre.id === parseInt(genreId));  
+
+    if (queriedGenre) {
+      movie_genre.value = queriedGenre.name;    
+    }
+    else {
+      movie_genre.value = "Inconnu";
+    }
   }
 });

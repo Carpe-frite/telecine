@@ -44,6 +44,12 @@ class DefaultController extends AbstractController
         return $this->render('default/about.html.twig');
     }
 
+    #[Route('/legal', name: 'default_legal', methods: ['GET'])]
+    public function legal()
+    {
+        return $this->render('default/legal.html.twig');
+    }
+
     #[Route('/see-all-events', name: 'default_see_all_events', methods: ['GET'])]
     public function seeAllEvents(EventRepository $eventRepository)
     {

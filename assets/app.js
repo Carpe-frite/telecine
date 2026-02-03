@@ -11,4 +11,5 @@ import './styles/app.css';
 import './js/movie_fetch_data.js';
 import './js/burger_menu.js';
 import './js/filtered_event_menu.js'
+import './js/movie_form_get_date.js'
 

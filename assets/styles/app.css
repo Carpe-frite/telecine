@@ -46,9 +46,6 @@ h3 { font-size: 0.9rem; }
 }
 
 h4 {font-size: 1.440rem; /* 23.04px */}
-@media (max-width: 640px) {
-h4 { font-size: 0.7rem; }
-}
 
 h5 {font-size: 1.200rem; /* 19.2px */}
 

@@ -29,11 +29,11 @@
                 </ul>
         </nav>
 
-    <nav class="relative flex flew-row sm:hidden items-center justify-center">
+    <nav class="absolute right-4 top-1/2 -translate-y-1/2 sm:hidden">
         <button id="burger-button">
             <img class="w-12 max-w-[48px]" src="{{ asset('icons/menu-burger.png') }}" alt="Menu burger">
         </button>
-        <ul id="menu-content" class="absolute w-[150px] top-3/4 mt-1 bg-primary hidden sm:hidden items-center justify-center z-50 flex-col text-text-night border-4 border-double rounded-lg">
+        <ul id="menu-content" class="w-[150px] top-3/4 mt-1 bg-primary hidden sm:hidden items-center justify-center z-50 flex-col text-text-night border-4 border-double rounded-lg">
             <li><a href="/see-all-events" class="w-[48px]">Liste des séances</a></li>
             <li><a href="/create-event" class="w-[48px]">Créer une séance</a></li>
             {% if not app.user %}
